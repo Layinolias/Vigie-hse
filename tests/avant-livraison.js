@@ -1,4 +1,4 @@
-// Avant de remettre un paquet (Documentation/LIVRAISON-POSTE.md) : les quatre tests, dans l'ordre, et leur bilan.
+// Avant de remettre un paquet (Documentation/LIVRAISON-POSTE.md) : les tests de livraison, dans l'ordre, et leur bilan.
 //   node tests/avant-livraison.js [--brouillon] [<commit>…]
 // Sans commit donné, la mise à jour est essayée depuis chaque paquet du tableau de LIVRAISON-POSTE.md qui n'a pas
 // été remplacé (remis, ou à remettre) : aucun utilisateur ne doit perdre ses données, quel que soit son paquet.
@@ -23,6 +23,7 @@ const etapes = [
   ['Restauration', ['test-restauration.js']],
   ['Copie des sauvegardes hors du disque', ['test-copie-sauvegardes.js']],
   ['Sécurité des comptes', ['test-securite.js']],
+  ['Version nomade (clé USB)', ['test-nomade.js']],
 ].filter(e => e[1].length > 1 || e[1][0] !== 'test-mise-a-jour.js');
 
 const bilan = [];

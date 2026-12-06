@@ -14,7 +14,7 @@ const INDISPENSABLES = ['Lancer VIGIE HSE.bat', 'Restaurer une sauvegarde.bat', 
   'serveur/serveur.js', 'serveur/lancer-poste.js', 'serveur/restaurer.js', 'serveur/poste-commun.js', 'serveur/base-sqlite.js',
   'assets/stockage.js', 'assets/droits.js', 'assets/marque.js', 'assets/xlsx.full.min.js', 'assets/polices/polices.css'];
 // ce qui ne sert qu'au développement, ou serait une donnée : jamais dans le paquet
-const INTERDIT = f => /^(Documentation|DATATEST|tests|livraison|\.claude|\.git|serveur\/donnees)\//.test(f) || /\.(md|db|db-wal|db-shm)$/.test(f) || f === 'serveur/preparer-livraison.js' || f === 'CLAUDE.md';
+const INTERDIT = f => /^(Documentation|DATATEST|tests|livraison|nomade|node|\.claude|\.git|serveur\/donnees)\//.test(f) || /\.(md|db|db-wal|db-shm)$/.test(f) || f === 'serveur/preparer-livraison.js' || f === 'CLAUDE.md';
 const VIDES = ['vigie_hse_dataset', 'vigie_hse_visites', 'vigie_hse_duerp_dataset', 'vigie_hse_rsst', 'vigie_hse_verifications', 'vigie_hse_inspections',
   'vigie_hse_habilitations', 'vigie_hse_signalements', 'vigie_hse_actions', 'vigie_hse_atmp_dossiers'];
 const crlf = t => t.includes('\r\n') && !/[^\r]\n/.test(t) && !/^\n/.test(t);

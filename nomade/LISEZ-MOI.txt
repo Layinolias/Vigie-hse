@@ -1,0 +1,132 @@
+VIGIE HSE sur clé USB — rien à installer
+========================================
+
+Cette version de VIGIE HSE se lance depuis une clé USB, sur n'importe quel ordinateur Windows
+(10 ou 11, 64 bits), sans rien y installer : le programme dont elle a besoin (Node.js) est sur la
+clé, dans le dossier « node », et vos données aussi, dans le dossier « DONNEES ». En retirant la
+clé, vous emportez tout : rien ne reste sur l'ordinateur, sauf les fichiers que vous exportez
+vous-même (Excel, PDF), qui vont dans « Téléchargements ».
+
+VIGIE HSE ne va sur Internet que si vous choisissez une ville pour la météo du tableau de bord
+(facultatif, sans aucune de vos données). Sans Internet, tout fonctionne quand même.
+
+
+1. PRÉPARER LA CLÉ (UNE SEULE FOIS)
+-----------------------------------
+  - Une clé de 1 Go au moins suffit. Une clé rapide (USB 3) rend VIGIE HSE plus agréable.
+  - Décompresser le fichier VIGIE-HSE-NOMADE-....zip sur l'ordinateur (clic droit, « Extraire
+    tout »), puis copier le dossier VIGIE-HSE obtenu sur la clé.
+  - Fortement conseillé : chiffrer la clé (section 10) AVANT d'y saisir des données.
+
+
+2. LANCER VIGIE HSE
+-------------------
+  - Brancher la clé, l'ouvrir, ouvrir le dossier VIGIE-HSE.
+  - Double-cliquer sur « Lancer VIGIE HSE.bat ».
+  - Si Windows affiche « Windows a protégé votre ordinateur » : cliquer sur « Informations
+    complémentaires », puis « Exécuter quand même ».
+  - Une fenêtre noire s'ouvre : LA LAISSER OUVERTE pendant l'utilisation. La fermer arrête VIGIE HSE.
+  - Le navigateur s'ouvre sur l'écran de connexion. Sinon, taper l'adresse : http://localhost:8790
+
+Pour arrêter : fermer la fenêtre noire.
+NE JAMAIS RETIRER LA CLÉ PENDANT QUE LA FENÊTRE NOIRE EST OUVERTE : vos données pourraient être
+abîmées. Fermer d'abord la fenêtre noire, puis « Éjecter » la clé (icône en bas à droite de l'écran)
+avant de la retirer.
+
+Certains ordinateurs (souvent ceux d'une administration ou d'une entreprise) interdisent de lancer
+un programme depuis une clé USB : le message le dit, ou rien ne se passe. Il faut alors demander au
+service informatique, ou utiliser la version qui s'installe sur l'ordinateur.
+
+
+3. PREMIÈRE CONNEXION — CRÉER LE COMPTE ADMINISTRATEUR
+------------------------------------------------------
+  - Au premier lancement, l'écran demande de créer le compte administrateur : choisir un identifiant
+    (un nom ou une adresse e-mail) et un mot de passe de 12 caractères au moins, à ne pas communiquer.
+  - Ce compte crée ensuite ceux des autres utilisateurs, dans Administration → Utilisateurs
+    (12 caractères au moins par mot de passe ; le bouton « Générer » en propose un).
+
+
+4. ADAPTER À VOTRE ORGANISATION
+-------------------------------
+  - Administration → Référentiels : remplacer les listes d'exemple (services, etc.) par les vôtres.
+  - Les registres sont vides au départ : c'est normal, il n'y a aucune donnée d'exemple.
+
+
+5. METTRE VOS DONNÉES
+---------------------
+  - Les saisir directement dans chaque module ;
+  - ou les importer depuis Excel : le dossier KIT-REPRISE contient un modèle par module.
+    Commencer par ouvrir KIT-REPRISE\00-mode-d-emploi.xlsx, qui explique l'ordre et les règles.
+
+
+6. CHANGER D'ORDINATEUR
+-----------------------
+  - Fermer la fenêtre noire, éjecter la clé, la brancher sur l'autre ordinateur, double-cliquer à
+    nouveau sur « Lancer VIGIE HSE.bat » : vous retrouvez tout. La lettre de la clé (E:, F:…) peut
+    changer d'un ordinateur à l'autre, ce n'est pas un problème.
+  - VIGIE HSE ne s'ouvre que sur l'ordinateur où la clé est branchée : personne d'autre sur le
+    réseau ne peut s'y connecter.
+
+
+7. OÙ SONT VOS DONNÉES
+----------------------
+  Sur la clé, dans le dossier :   VIGIE-HSE\DONNEES\
+    - vigie.db        : toutes vos données (un seul fichier) ;
+    - sauvegardes\    : une copie complète chaque jour d'utilisation (les 14 dernières), et une copie
+                        avant chaque nouvelle version de l'application.
+  Ces copies sont sur la clé : si la clé est perdue, volée ou tombe en panne, elles disparaissent
+  avec vos données. Une clé USB s'abîme plus vite qu'un disque. Au moins une fois par semaine,
+  copiez le dossier DONNEES\sauvegardes ailleurs (un disque externe, un dossier partagé du réseau),
+  en lieu sûr — pas dans un stockage en ligne (section 10).
+
+
+8. INSTALLER UNE NOUVELLE VERSION
+---------------------------------
+  - Fermer la fenêtre noire (VIGIE HSE s'arrête).
+  - Sur la clé, dans le dossier VIGIE-HSE, supprimer tout SAUF le dossier DONNEES.
+  - Décompresser le nouveau fichier .zip sur l'ordinateur, puis copier le contenu de son dossier
+    VIGIE-HSE dans le dossier VIGIE-HSE de la clé, à côté de DONNEES.
+  - Double-cliquer sur « Lancer VIGIE HSE.bat » : une copie de vos données est prise avant tout
+    changement. Le fichier VERSION.txt indique la version que vous avez.
+
+
+9. REVENIR À UNE SAUVEGARDE
+---------------------------
+  - Fermer la fenêtre noire (VIGIE HSE s'arrête).
+  - Double-cliquer sur « Restaurer une sauvegarde.bat ».
+  - La liste des sauvegardes s'affiche, de la plus récente à la plus ancienne, avec pour chacune sa
+    date et ce qu'elle contient. Taper le numéro choisi, puis OUI pour confirmer. Une sauvegarde
+    abîmée est signalée et refusée.
+  - Vos données actuelles sont d'abord mises de côté : en cas d'erreur, relancer le même outil et
+    choisir « vos données juste avant une restauration ».
+  - Attention : tout ce qui a été saisi après la date de la sauvegarde disparaît, et les comptes
+    et mots de passe reviennent eux aussi à cette date.
+  - Clé perdue ou en panne : préparer une nouvelle clé (section 1), lancer VIGIE HSE une fois puis
+    fermer la fenêtre noire, recopier vos fichiers « vigie-….db » mis en lieu sûr dans le dossier
+    VIGIE-HSE\DONNEES\sauvegardes\ de la nouvelle clé, puis double-cliquer sur
+    « Restaurer une sauvegarde.bat ».
+
+
+10. CONFIDENTIALITÉ — À LIRE
+----------------------------
+  Le registre des accidents et les visites médicales sont des données de santé, et une clé USB se
+  perd facilement :
+  - Chiffrer la clé avec BitLocker To Go : clic droit sur la clé dans l'Explorateur, « Activer
+    BitLocker », choisir un mot de passe. Il faut Windows Professionnel ou Entreprise pour chiffrer
+    la clé, mais n'importe quel Windows peut ensuite l'ouvrir avec le mot de passe. Votre service
+    informatique peut aussi fournir une clé chiffrée.
+  - Ne jamais laisser la clé branchée sur un ordinateur sans surveillance, ni la prêter.
+  - Ne pas copier le dossier DONNEES dans OneDrive, Dropbox ou un autre stockage en ligne.
+  - Après « Déconnexion », ou 8 heures sans activité, il faut se reconnecter.
+  - Les fichiers que vous exportez (Excel, PDF) restent sur l'ordinateur, dans « Téléchargements » :
+    les supprimer avant de partir.
+  - Administration, onglet « Consultations » : qui a reçu les registres de santé, quand, et depuis
+    quelle page.
+
+
+11. EN CAS DE PROBLÈME
+----------------------
+  - La fenêtre noire affiche un message : il dit ce qui ne va pas.
+  - « Le port 8790 est déjà utilisé » : VIGIE HSE est déjà ouvert dans une autre fenêtre noire.
+  - « node.exe est introuvable » : la copie de la clé est incomplète, refaire la section 1 en gardant
+    le dossier DONNEES.
